@@ -17,7 +17,7 @@ jeremy 개인용 휴대폰 회화 웹앱(베트남어·영어). GitHub Pages 정
 
 ## data.js 형식
 - **베트남어 회화** `VI_CATS = [[key, 이름, 이모지], …]`, `VI = [{id, c, ko, vi, pr, tip?, slot?, kind?}, …]`
-  - `id` 는 별표 저장 키라 **기존 id 는 절대 바꾸거나 다시 쓰지 않는다.** 새 문장은 분류 접두어 + 다음 번호(예: `t23`, `k18`). 접두어: basic `b` · talk `t` · food `f` · shop `s` · move `m` · stay `h` · way `w` · work `k` · help `e` · num `n`
+  - `id` 는 별표 저장 키라 **기존 id 는 절대 바꾸거나 다시 쓰지 않는다.** 새 문장은 분류 접두어 + 다음 번호(예: `t23`, `k18`). 접두어: basic `b` · talk `t` · food `f` · shop `s` · move `m` · stay `h` · way `w` · work `k` · help `e` · num `n` · react `r` · app `p` · clinic `y`
   - 새 분류를 만들면 접두어도 새로 정하고(기존과 겹치지 않게) 이 표에 적는다
   - `pr` = 한글 발음(아래 북부 규칙). `tip` = 짧은 팁(선택)
   - `kind:'n'` 은 숫자 격자, `kind:'info'`·`'money'` 는 특수 카드(건드리지 않는다)
