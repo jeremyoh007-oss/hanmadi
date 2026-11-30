@@ -3,108 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>한마디 · 베트남 북부</title>
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<title>한마디 · 베트남어·영어</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#fff;--surface:#f4f4f5;--line:#e6e6e9;--text:#111;--sub:#6e6e73;--faint:#9a9aa0}
+:root{
+  --bg:#F6F4EF;--card:#FFFFFF;--line:#E8E4DA;--text:#17191C;--sub:#5A5F66;--faint:#6B7078;
+  --shadow:0 1px 2px rgba(23,25,28,.04),0 6px 16px rgba(23,25,28,.05);
+  --vi:#0E7A63;--vi-tint:#E3F3EE;--vi-ink:#0A5A49;
+  --en:#3C4FD6;--en-tint:#E9ECFF;--en-ink:#2A3AA8;
+  --st:#B7791F;--st-tint:#FBF1DC;--st-ink:#8A5A12;
+  --gold:#E3A008;--on:#FFFFFF;--scrim:rgba(17,19,21,.42);
+  --ko:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --lat:"Be Vietnam Pro","Pretendard Variable",Pretendard,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111315;--card:#1B1E21;--line:#2A2E33;--text:#F1F2F3;--sub:#AEB4BB;--faint:#8A9097;
+  --shadow:none;
+  --vi:#3CC6A2;--vi-tint:#16332C;--vi-ink:#6FDDBF;
+  --en:#8C9BFF;--en-tint:#22284A;--en-ink:#B0BAFF;
+  --st:#E0A84A;--st-tint:#352A12;--st-ink:#F2C677;
+  --gold:#F2B92B;--on:#0E1211;--scrim:rgba(0,0,0,.6);
+  color-scheme:dark;
+}}
+[data-sec=vi],[data-sec=word]{--acc:var(--vi);--tint:var(--vi-tint);--ink:var(--vi-ink)}
+[data-sec=en]{--acc:var(--en);--tint:var(--en-tint);--ink:var(--en-ink)}
+[data-sec=star]{--acc:var(--st);--tint:var(--st-tint);--ink:var(--st-ink)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text)}
-body{font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ko);-webkit-tap-highlight-color:transparent;word-break:keep-all;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:max(14px,env(safe-area-inset-top)) 16px 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
-h1 small{margin-left:6px;font-size:14px;font-weight:600;color:var(--sub)}
-.iconbtn{width:42px;height:42px;border:0;border-radius:12px;background:var(--surface);display:grid;place-items:center}
+.wrap{max-width:640px;margin:0 auto}
+
+/* 머리 */
+header{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header .wrap{padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.top{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;flex:none;border-radius:13px;background:var(--acc);color:var(--on);display:grid;place-items:center;transition:background .2s}
+.brand{flex:1;min-width:0}
+h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.brand p{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
+.iconbtn{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--sub);display:grid;place-items:center}
 .search{position:relative;margin-top:12px}
-.search svg{position:absolute;left:13px;top:12px;color:var(--faint)}
-.search input{width:100%;height:44px;border:0;border-radius:12px;background:var(--surface);padding:0 14px 0 40px;font:inherit;font-size:16px;color:var(--text);outline:none}
-.search input:focus{box-shadow:0 0 0 2px #111 inset}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:600}
-.tab[aria-selected=true]{background:#111;border-color:#111;color:#fff}
-main{padding:4px 16px 24px;display:flex;flex-direction:column;gap:10px}
-.hint{font-size:13px;color:var(--sub);padding:2px 2px 4px}
-.label{font-size:13px;font-weight:700;color:var(--sub);padding:10px 2px 0}
-.card{display:flex;align-items:stretch;background:var(--surface);border-radius:16px}
-.card .body{flex:1;min-width:0;border:0;background:none;text-align:left;padding:14px 6px 14px 16px}
-.ko{font-size:17px;font-weight:700;line-height:1.35}
-.pr{margin-top:4px;font-size:16px;font-weight:600;line-height:1.4}
-.vi{margin-top:2px;font-size:15px;color:var(--sub);line-height:1.4}
-.tip{margin-top:6px;font-size:13px;color:var(--faint);line-height:1.45}
-.acts{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 8px 8px 0}
-.act{width:44px;height:44px;border:0;border-radius:12px;background:#fff;display:grid;place-items:center}
-.act[aria-pressed=true] svg{fill:currentColor}
-.card.place{background:#111;color:#fff}
-.card.place .vi,.card.place .tip{color:#c9c9ce}
-.card.place .act{background:#2a2a2d;color:#fff}
+body[data-sec=star] .search{margin-bottom:12px}
+.search svg{position:absolute;left:14px;top:13px;color:var(--faint);pointer-events:none}
+.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px 0 42px;font:inherit;font-size:16px;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--tint)}
+.chips{position:relative;display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:12px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;font-weight:600;color:var(--text)}
+.chip .e{font-size:16px;line-height:1}
+.chip i{font-style:normal;font-size:12px;font-weight:600;color:var(--faint)}
+.chip[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chip[aria-selected=true] i{color:inherit;opacity:.75}
+
+/* 목록 */
+main{padding:4px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.hint{font-size:13px;color:var(--sub);padding:2px 4px}
+.sechead{display:flex;align-items:baseline;gap:8px;padding:14px 4px 0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sechead i{font-style:normal;font-size:13px;font-weight:600;color:var(--faint)}
+.label{display:flex;align-items:center;gap:6px;padding:8px 4px 0;font-size:13.5px;font-weight:700;color:var(--sub)}
+.card{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.body{flex:1;min-width:0;border:0;background:none;text-align:left;padding:15px 6px 15px 18px;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start}
+.body:active{background:var(--tint)}
+.ko{font-size:17px;font-weight:700;line-height:1.38;letter-spacing:-.01em}
+.pr{margin-top:6px;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink)}
+.vi{margin-top:3px;font-family:var(--lat);font-size:15px;font-weight:500;line-height:1.45;color:var(--sub)}
+.en{margin-top:6px;font-family:var(--lat);font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)}
+.tip{margin-top:8px;font-size:13px;line-height:1.5;color:var(--faint)}
+.acts{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 10px 10px 0}
+.act{width:42px;height:42px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);display:grid;place-items:center}
+.act.fav{background:none;color:var(--faint)}
+.act.fav[aria-pressed=true]{color:var(--gold)}
+.act.fav[aria-pressed=true] svg,.big.ghost[aria-pressed=true] svg{fill:currentColor}
+.card.place{background:var(--acc);border-color:var(--acc);color:var(--on);box-shadow:none}
+.card.place .pr,.card.place .vi,.card.place .tip{color:var(--on)}
+.card.place .vi,.card.place .tip{opacity:.85}
+.card.place .body:active{background:rgba(0,0,0,.08)}
+/* 단어 */
+.wlist{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.wrow{display:flex;align-items:center}
+.wrow+.wrow{border-top:1px solid var(--line)}
+.wrow .body{padding:12px 4px 12px 16px;border-radius:0}
+.wtop{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.wv{font-family:var(--lat);font-size:18px;font-weight:700;line-height:1.35}
+.wp{font-size:14.5px;font-weight:700;color:var(--ink)}
+.wk{margin-top:2px;font-size:15px;font-weight:500;line-height:1.45}
+.wt{margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--faint)}
+.wacts{display:flex;gap:2px;padding-right:8px}
+.wacts .act{width:38px;height:38px}
+/* 숫자·안내 */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.num{border:0;border-radius:16px;background:var(--surface);padding:14px 16px;text-align:left}
-.num b{display:block;font-size:22px;font-weight:800}
-.num span{display:block;margin-top:2px;font-size:16px;font-weight:600}
-.num i{display:block;font-style:normal;font-size:14px;color:var(--sub)}
-.info{background:var(--surface);border-radius:16px;padding:14px 16px}
-.info h3{margin:0 0 6px;font-size:17px}
-.info a{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:16px}
+.num{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:14px 16px;text-align:left}
+.num:active{background:var(--tint)}
+.num b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.num span{display:block;margin-top:2px;font-size:16px;font-weight:700;color:var(--ink)}
+.num i{display:block;font-style:normal;font-family:var(--lat);font-size:14px;color:var(--sub)}
+.num small{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--faint)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
+.info h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.info a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:16px}
 .info a:first-of-type{border-top:0}
-.info a b{font-weight:700;white-space:nowrap;margin-left:12px}
-.info p{margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.5}
-.empty{white-space:pre-line;padding:28px 8px;text-align:center;color:var(--sub);font-size:15px;line-height:1.6}
-footer{padding:8px 18px calc(28px + env(safe-area-inset-bottom));font-size:12px;color:var(--faint);line-height:1.6}
+.info a b{margin-left:12px;white-space:nowrap;font-weight:800;color:var(--ink)}
+.info p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.empty{white-space:pre-line;padding:32px 8px;text-align:center;color:var(--sub);font-size:15px;line-height:1.6}
+.note{padding:10px 20px calc(100px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.6;color:var(--faint)}
+
+/* 아래 탭 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.dock .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px max(8px,env(safe-area-inset-bottom))}
+.dock button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;font-size:12px;font-weight:700;color:var(--faint)}
+.dock .ic{width:56px;height:32px;border-radius:999px;display:grid;place-items:center;transition:background .15s}
+.dock button[aria-current=page]{color:var(--ink)}
+.dock button[aria-current=page] .ic{background:var(--tint)}
+
 /* 크게 보여주기 */
-.show{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
+.show{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 .show[hidden],.sheet[hidden]{display:none}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px 12px}
-.bar span{font-size:14px;font-weight:600;color:var(--sub)}
+.bar,.stage,.bottom{width:100%;max-width:640px;margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 8px}
+.bar span{padding:7px 12px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:14px;font-weight:700}
 .stage{flex:1;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 24px}
-.svi{font-size:clamp(34px,11vw,60px);font-weight:800;line-height:1.18;letter-spacing:-.01em;overflow-wrap:anywhere}
-.saddr{font-size:clamp(24px,7.5vw,40px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.spr{font-size:20px;font-weight:600;color:var(--sub);line-height:1.4}
-.sko{font-size:16px;color:var(--faint)}
+.svi{font-family:var(--lat);font-size:clamp(34px,10.5vw,58px);font-weight:700;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+.saddr{font-family:var(--lat);font-size:clamp(24px,7.5vw,40px);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.spr{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}
+.sko{font-size:17px;line-height:1.5;color:var(--sub)}
+.stip{font-size:14px;line-height:1.55;color:var(--faint)}
 .slot{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .slot label{font-size:13px;color:var(--sub)}
-.slot input,.sheet input{height:48px;border:0;border-radius:12px;background:var(--surface);padding:0 14px;font:inherit;font-size:17px;color:var(--text);outline:none}
-.slot input:focus,.sheet input:focus{box-shadow:0 0 0 2px #111 inset}
+.slot input,.panel input{height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font:inherit;font-size:17px;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
+.panel input{background:var(--bg)}
+.slot input:focus,.panel input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--tint)}
 .bottom{display:flex;gap:10px;padding:12px 16px max(16px,env(safe-area-inset-bottom))}
-.big{flex:1;height:58px;border:0;border-radius:16px;background:#111;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.big{flex:1;height:58px;border:0;border-radius:18px;background:var(--acc);color:var(--on);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .big[hidden]{display:none}
-.big.ghost{flex:0 0 58px;background:var(--surface);color:#111}
-.big.ghost[aria-pressed=true] svg{fill:currentColor}
+.big.ghost{flex:0 0 58px;background:var(--card);border:1px solid var(--line);color:var(--faint)}
+.big.ghost[aria-pressed=true]{color:var(--gold)}
+
 /* 설정 */
-.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:flex;align-items:flex-end}
-.panel{width:100%;max-height:92vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom))}
-.panel h2{margin:0 0 14px;font-size:19px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px max(18px,env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 16px;font-size:19px;font-weight:800}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:14px;font-weight:600}
-.field small{font-size:12px;color:var(--sub)}
-.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:15px;font-weight:600}
-.seg{display:flex;background:var(--surface);border-radius:12px;padding:3px}
+.field label{font-size:14px;font-weight:700}
+.field small{font-size:12px;line-height:1.5;color:var(--sub)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:15px;font-weight:700}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--sub)}
-.seg button[aria-pressed=true]{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.help{margin:10px 0 14px;padding:12px 14px;background:var(--surface);border-radius:12px;font-size:13px;color:var(--sub);line-height:1.6}
-.help b{color:#111}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;background:#111;color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.5;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.help{margin:10px 0 12px;padding:12px 14px;background:var(--bg);border-radius:14px;font-size:13px;line-height:1.65;color:var(--sub)}
+.help b{color:var(--text)}
+.stat{margin:0 0 14px;text-align:center;font-size:12.5px;color:var(--faint)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:0 auto;background:var(--text);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.5;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 </style>
 </head>
-<body>
+<body data-sec="vi">
 <header>
-  <div class="top">
-    <h1>한마디<small>베트남 북부</small></h1>
-    <button class="iconbtn" id="setBtn" aria-label="설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  <div class="wrap">
+    <div class="top">
+      <div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.8c-5 0-9 3.3-9 7.4 0 2.3 1.2 4.3 3.1 5.7l-.9 3.4 3.9-2c.9.2 1.9.3 2.9.3 5 0 9-3.3 9-7.4s-4-7.4-9-7.4z"/><g fill="var(--acc)"><circle cx="8" cy="11.2" r="1.35"/><circle cx="12" cy="11.2" r="1.35"/><circle cx="16" cy="11.2" r="1.35"/></g></svg></div>
+      <div class="brand"><h1>한마디</h1><p id="sub"></p></div>
+      <button class="iconbtn" id="setBtn" aria-label="설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </div>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+    </div>
+    <nav class="chips" id="chips" role="tablist"></nav>
   </div>
-  <div class="search">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="찾기: 고수, 얼마, 화장실…" autocomplete="off" enterkeyhint="search">
-  </div>
-  <nav class="tabs" id="tabs" role="tablist"></nav>
 </header>
-<main id="list"></main>
-<footer>베트남어는 북부(하노이) 말 기준입니다. 남부(호찌민)에서 다르게 쓰는 말은 회색 팁에 적었습니다. 한글 발음은 비슷하게 옮긴 것이라 스피커 소리를 같이 들어 보세요.</footer>
+<main class="wrap" id="list"></main>
+<footer class="wrap note" id="note"></footer>
+
+<nav class="dock" id="dock">
+  <div class="in">
+    <button data-sec="vi"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 3.5v-3.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/></svg></span>베트남어</button>
+    <button data-sec="word"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 5.5c2.8-1.2 5.6-1.2 8.5.5v14c-2.9-1.7-5.7-1.7-8.5-.5zM20.5 5.5c-2.8-1.2-5.6-1.2-8.5.5v14c2.9-1.7 5.7-1.7 8.5-.5z"/></svg></span>단어장</button>
+    <button data-sec="en"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></svg></span>영어</button>
+    <button data-sec="star"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>별표</button>
+  </div>
+</nav>
 
 <section class="show" id="show" hidden aria-modal="true" role="dialog">
   <div class="bar">
@@ -113,7 +203,7 @@ footer{padding:8px 18px calc(28px + env(safe-area-inset-bottom));font-size:12px;
   </div>
   <div class="stage" id="stage"></div>
   <div class="bottom">
-    <button class="big ghost" id="sFav" aria-label="자주 쓰는 말에 넣기"></button>
+    <button class="big ghost" id="sFav" aria-label="별표에 넣기"></button>
     <button class="big" id="sSay"></button>
   </div>
 </section>
@@ -133,138 +223,57 @@ footer{padding:8px 18px calc(28px + env(safe-area-inset-bottom));font-size:12px;
     <div class="row">말하기 속도
       <div class="seg" id="speed"><button data-v="0">보통</button><button data-v="1">천천히</button></div>
     </div>
-    <div class="help"><b>소리가 안 나면</b><br>휴대폰 설정 검색창에 <b>텍스트 음성 변환</b>을 찾아 → 기본 엔진을 <b>Google</b>로 → 언어에서 <b>베트남어</b>를 받아 주세요. 한 번 받으면 인터넷 없이도 납니다.</div>
+    <div class="help"><b>소리가 안 나면</b><br>휴대폰 설정 검색창에 <b>텍스트 음성 변환</b>을 찾아 → 기본 엔진을 <b>Google</b>로 → 언어에서 <b>베트남어</b>(영어는 <b>영어(미국)</b>)를 받아 주세요. 한 번 받으면 인터넷 없이도 납니다.</div>
+    <p class="stat" id="stat"></p>
     <button class="big" id="setDone" style="width:100%">닫기</button>
   </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="data.js"></script>
 <script>
 'use strict'
-const CATS = [['fav','자주'],['basic','기본'],['food','식당·카페'],['shop','쇼핑'],['move','택시·이동'],['stay','숙소'],['way','길 찾기'],['help','위급'],['num','숫자·돈']]
-// {} = 상황마다 바꿔 넣는 자리(장소·이름). slot:'hotel' 이면 설정의 숙소 이름이 먼저 들어간다.
-const P = [
-  {id:'b1',c:'basic',ko:'안녕하세요',vi:'Xin chào',pr:'씬 짜오',tip:'아침·점심·저녁 모두 써요'},
-  {id:'b2',c:'basic',ko:'감사합니다',vi:'Cảm ơn',pr:'깜 언',tip:'더 공손하게: Cảm ơn nhiều (깜 언 니에우)'},
-  {id:'b3',c:'basic',ko:'죄송해요 · 실례합니다',vi:'Xin lỗi',pr:'씬 로이',tip:'길을 비켜 달라거나 사람을 부를 때도 써요'},
-  {id:'b4',c:'basic',ko:'네',vi:'Vâng',pr:'벙',tip:'남부: Dạ (야)'},
-  {id:'b5',c:'basic',ko:'아니요',vi:'Không',pr:'콩'},
-  {id:'b6',c:'basic',ko:'아니요, 괜찮아요 (거절)',vi:'Không, cảm ơn',pr:'콩, 깜 언',tip:'호객·권유를 웃으며 거절할 때'},
-  {id:'b7',c:'basic',ko:'괜찮아요 (문제없어요)',vi:'Không sao',pr:'콩 싸오',tip:'상대가 사과할 때'},
-  {id:'b8',c:'basic',ko:'안녕히 계세요',vi:'Tạm biệt',pr:'땀 비엣'},
-  {id:'b9',c:'basic',ko:'이거 뭐예요?',vi:'Cái này là gì?',pr:'까이 나이 라 지?'},
-  {id:'b10',c:'basic',ko:'저는 한국 사람이에요',vi:'Tôi là người Hàn Quốc',pr:'또이 라 응어이 한 꾸옥'},
-  {id:'b11',c:'basic',ko:'베트남어를 못해요',vi:'Tôi không nói được tiếng Việt',pr:'또이 콩 노이 드억 띠엥 비엣'},
-  {id:'b12',c:'basic',ko:'영어 할 줄 아세요?',vi:'Bạn nói được tiếng Anh không?',pr:'반 노이 드억 띠엥 아잉 콩?'},
-  {id:'b13',c:'basic',ko:'천천히 말해 주세요',vi:'Làm ơn nói chậm lại',pr:'람 언 노이 쩜 라이'},
-  {id:'b15',c:'basic',ko:'추워요',vi:'Lạnh quá',pr:'라잉 꽈',tip:'하노이·사파의 겨울(12~2월)은 꽤 추워요'},
-  {id:'b14',c:'basic',ko:'사진 좀 찍어 주실래요?',vi:'Chụp ảnh giúp tôi được không?',pr:'쭙 아잉 줍 또이 드억 콩?'},
-
-  {id:'f1',c:'food',ko:'저기요! (직원 부르기)',vi:'Em ơi!',pr:'앰 어이!',tip:'젊은 직원에게. 나이가 있어 보이면 남자 Anh ơi (아잉 어이), 여자 Chị ơi (찌 어이)'},
-  {id:'f2',c:'food',ko:'메뉴판 보여 주세요',vi:'Cho tôi xem thực đơn',pr:'쪼 또이 쌤 특 던'},
-  {id:'f3',c:'food',ko:'이거 주세요 (가리키며)',vi:'Cho tôi cái này',pr:'쪼 또이 까이 나이',tip:'메뉴 사진을 손가락으로 짚으면서'},
-  {id:'f4',c:'food',ko:'2인분 주세요',vi:'Cho tôi hai phần',pr:'쪼 또이 하이 펀',tip:'1인분 = một phần (못 펀). 숫자는 ‘숫자·돈’ 탭에'},
-  {id:'f17',c:'food',ko:'소고기 쌀국수 한 그릇 주세요',vi:'Cho tôi một bát phở bò',pr:'쪼 또이 못 밧 퍼 보',tip:'닭고기는 phở gà (퍼 가). 그릇은 북부 bát, 남부 tô (또)'},
-  {id:'f18',c:'food',ko:'분짜 1인분 주세요',vi:'Cho tôi một suất bún chả',pr:'쪼 또이 못 쑤엇 분 짜',tip:'하노이 대표 음식: 숯불 돼지고기 + 쌀국수'},
-  {id:'f19',c:'food',ko:'에그커피 주세요',vi:'Cho tôi một cà phê trứng',pr:'쪼 또이 못 까 페 쯩',tip:'하노이 명물. 따뜻한 것은 nóng (농)'},
-  {id:'f5',c:'food',ko:'고수 빼 주세요',vi:'Không cho rau mùi',pr:'콩 쪼 자우 무이',tip:'남부에선 고수를 ngò (응오)라고 해요'},
-  {id:'f6',c:'food',ko:'향채(허브) 다 빼 주세요',vi:'Không cho rau thơm',pr:'콩 쪼 자우 텀',tip:'고수 말고 다른 허브도 모두 빼요'},
-  {id:'f7',c:'food',ko:'안 맵게 해 주세요',vi:'Không cay',pr:'콩 까이',tip:'조금만 맵게: Ít cay (잇 까이)'},
-  {id:'f8',c:'food',ko:'얼음 빼 주세요',vi:'Không đá',pr:'콩 다',tip:'얼음 위생이 걱정될 때'},
-  {id:'f9',c:'food',ko:'생수 한 병 주세요',vi:'Cho tôi một chai nước lọc',pr:'쪼 또이 못 짜이 느억 록',tip:'뚜껑이 닫힌 병으로 받으세요. 남부: nước suối (느억 쑤오이)'},
-  {id:'f10',c:'food',ko:'휴지 주세요',vi:'Cho tôi khăn giấy',pr:'쪼 또이 칸 저이',tip:'식탁 위 물수건은 따로 돈을 받는 곳이 많아요'},
-  {id:'f11',c:'food',ko:'하나 더 주세요',vi:'Cho tôi thêm một cái',pr:'쪼 또이 템 못 까이'},
-  {id:'f12',c:'food',ko:'맛있어요!',vi:'Ngon lắm!',pr:'응온 람!',tip:'웃으면서 말하면 아주 좋아해요'},
-  {id:'f13',c:'food',ko:'계산할게요',vi:'Thanh toán',pr:'타잉 또안',tip:'앞에 Em ơi 를 붙이면 자연스러워요. Tính tiền (띵 띠엔)도 통해요'},
-  {id:'f14',c:'food',ko:'포장해 주세요',vi:'Cho tôi mang về',pr:'쪼 또이 망 베'},
-  {id:'f15',c:'food',ko:'연유 아이스커피 주세요',vi:'Cho tôi một cà phê sữa đá',pr:'쪼 또이 못 까 페 쓰어 다',tip:'블랙 아이스커피는 cà phê đá (까 페 다)'},
-  {id:'f16',c:'food',ko:'건배!',vi:'Một, hai, ba, dô!',pr:'못, 하이, 바, 조!',tip:'하나, 둘, 셋, 쭉! 원샷은 Trăm phần trăm! (짬 펀 짬)'},
-
-  {id:'s1',c:'shop',ko:'얼마예요?',vi:'Bao nhiêu tiền?',pr:'바오 니에우 띠엔?'},
-  {id:'s2',c:'shop',ko:'이거 얼마예요?',vi:'Cái này bao nhiêu?',pr:'까이 나이 바오 니에우?'},
-  {id:'s3',c:'shop',ko:'너무 비싸요',vi:'Đắt quá!',pr:'닷 꽈!',tip:'남부: Mắc quá! (막 꽈)'},
-  {id:'s4',c:'shop',ko:'깎아 주세요',vi:'Giảm giá đi',pr:'잠 자 디',tip:'Bớt chút đi (벗 쭛 디)도 통해요. 웃으면서'},
-  {id:'s5',c:'shop',ko:'이 가격 어때요? (계산기 보여주며)',vi:'Giá này được không?',pr:'자 나이 드억 콩?',tip:'휴대폰 계산기에 원하는 값을 찍어 보여 주세요'},
-  {id:'s6',c:'shop',ko:'그냥 구경하는 거예요',vi:'Tôi chỉ xem thôi',pr:'또이 찌 쌤 토이'},
-  {id:'s7',c:'shop',ko:'이걸로 할게요',vi:'Tôi lấy cái này',pr:'또이 러이 까이 나이'},
-  {id:'s8',c:'shop',ko:'카드 돼요?',vi:'Trả bằng thẻ được không?',pr:'짜 방 테 드억 콩?'},
-  {id:'s9',c:'shop',ko:'다른 색 있어요?',vi:'Có màu khác không?',pr:'꼬 마우 칵 콩?'},
-  {id:'s10',c:'shop',ko:'더 큰 사이즈 있어요?',vi:'Có size lớn hơn không?',pr:'꼬 싸이 런 헌 콩?'},
-
-  {id:'m1',c:'move',ko:'{}까지 가 주세요',vi:'Cho tôi đến {}',pr:'쪼 또이 덴 {}',slot:'hotel',tip:'누르면 장소 이름을 넣을 수 있어요'},
-  {id:'m2',c:'move',ko:'공항으로 가 주세요',vi:'Cho tôi ra sân bay',pr:'쪼 또이 자 썬 바이'},
-  {id:'m3',c:'move',ko:'여기 세워 주세요',vi:'Dừng lại ở đây',pr:'증 라이 어 더이',tip:'내리고 싶을 때'},
-  {id:'m4',c:'move',ko:'천천히 가 주세요',vi:'Đi chậm thôi',pr:'디 쩜 토이'},
-  {id:'m5',c:'move',ko:'왼쪽으로 가 주세요',vi:'Rẽ trái',pr:'재 짜이',tip:'남부: Quẹo trái (꿰오 짜이)'},
-  {id:'m6',c:'move',ko:'오른쪽으로 가 주세요',vi:'Rẽ phải',pr:'재 파이',tip:'남부: Quẹo phải (꿰오 파이)'},
-  {id:'m7',c:'move',ko:'얼마나 걸려요?',vi:'Mất bao lâu?',pr:'멋 바오 러우?'},
-  {id:'m8',c:'move',ko:'미터기 켜 주세요',vi:'Bật đồng hồ lên',pr:'벗 동 호 렌',tip:'일반 택시를 탔을 때'},
-  {id:'m9',c:'move',ko:'잠깐 기다려 주세요',vi:'Đợi tôi một chút',pr:'더이 또이 못 쭛'},
-  {id:'m10',c:'move',ko:'트렁크 열어 주세요',vi:'Mở cốp xe giúp tôi',pr:'머 꼽 쌔 줍 또이'},
-
-  {id:'h1',c:'stay',ko:'체크인할게요',vi:'Tôi muốn nhận phòng',pr:'또이 무온 년 퐁'},
-  {id:'h2',c:'stay',ko:'예약했어요. 예약자는 {}',vi:'Tôi đã đặt phòng, tên là {}',pr:'또이 다 닷 퐁, 뗀 라 {}',slot:'name',tip:'누르면 이름을 넣을 수 있어요'},
-  {id:'h3',c:'stay',ko:'체크아웃할게요',vi:'Tôi muốn trả phòng',pr:'또이 무온 짜 퐁'},
-  {id:'h4',c:'stay',ko:'와이파이 비밀번호가 뭐예요?',vi:'Mật khẩu wifi là gì?',pr:'멋 커우 와이파이 라 지?'},
-  {id:'h5',c:'stay',ko:'짐 좀 맡아 주실래요?',vi:'Giữ hành lý giúp tôi được không?',pr:'즈 하잉 리 줍 또이 드억 콩?'},
-  {id:'h6',c:'stay',ko:'에어컨(난방)이 안 돼요',vi:'Điều hòa không chạy',pr:'디에우 화 콩 짜이',tip:'북부 호텔은 에어컨으로 난방도 해요. 남부에선 máy lạnh (마이 라잉)'},
-  {id:'h7',c:'stay',ko:'뜨거운 물이 안 나와요',vi:'Không có nước nóng',pr:'콩 꼬 느억 농'},
-  {id:'h8',c:'stay',ko:'수건 더 주세요',vi:'Cho tôi thêm khăn tắm',pr:'쪼 또이 템 칸 땀'},
-  {id:'h10',c:'stay',ko:'방이 추워요. 담요 더 주세요',vi:'Phòng lạnh quá, cho tôi thêm chăn',pr:'퐁 라잉 꽈, 쪼 또이 템 짠',tip:'남부에선 담요를 mền (멘)이라고 해요'},
-  {id:'h9',c:'stay',ko:'{} 호텔이 어디예요?',vi:'Khách sạn {} ở đâu?',pr:'칵 싼 {} 어 더우?',slot:'hotel'},
-
-  {id:'w1',c:'way',ko:'{} 어디예요?',vi:'{} ở đâu?',pr:'{} 어 더우?',slot:'place',tip:'누르면 장소 이름을 넣을 수 있어요'},
-  {id:'w9',c:'way',ko:'구시가지 어디예요?',vi:'Phố cổ ở đâu?',pr:'포 꼬 어 더우?',tip:'호안끼엠 호수는 Hồ Hoàn Kiếm (호 호안 끼엠)'},
-  {id:'w2',c:'way',ko:'화장실 어디예요?',vi:'Nhà vệ sinh ở đâu?',pr:'냐 베 씽 어 더우?'},
-  {id:'w3',c:'way',ko:'가까워요?',vi:'Có gần không?',pr:'꼬 건 콩?'},
-  {id:'w4',c:'way',ko:'걸어서 갈 수 있어요?',vi:'Đi bộ được không?',pr:'디 보 드억 콩?'},
-  {id:'w5',c:'way',ko:'지도에서 알려 주세요',vi:'Chỉ trên bản đồ giúp tôi',pr:'찌 쩬 반 도 줍 또이',tip:'구글 지도를 켜서 건네며'},
-  {id:'w6',c:'way',ko:'왼쪽 · 오른쪽 · 쭉 가요',vi:'Bên trái · Bên phải · Đi thẳng',pr:'벤 짜이 · 벤 파이 · 디 탕',tip:'상대가 길을 알려 줄 때 알아듣기용'},
-  {id:'w7',c:'way',ko:'환전소 어디예요?',vi:'Chỗ đổi tiền ở đâu?',pr:'쪼 도이 띠엔 어 더우?'},
-  {id:'w8',c:'way',ko:'ATM 어디예요?',vi:'Cây ATM ở đâu?',pr:'꺼이 에이띠엠 어 더우?'},
-
-  {id:'e0',c:'help',kind:'info'},
-  {id:'e1',c:'help',ko:'도와주세요!',vi:'Giúp tôi với!',pr:'줍 또이 버이!',tip:'아주 급할 때: Cứu tôi với! (끄우 또이 버이, 살려 주세요)'},
-  {id:'e2',c:'help',ko:'병원에 데려다 주세요',vi:'Đưa tôi đến bệnh viện',pr:'드어 또이 덴 베잉 비엔'},
-  {id:'e3',c:'help',ko:'구급차 불러 주세요',vi:'Gọi xe cấp cứu giúp tôi',pr:'고이 쌔 껍 끄우 줍 또이'},
-  {id:'e4',c:'help',ko:'경찰 불러 주세요',vi:'Gọi cảnh sát giúp tôi',pr:'고이 까잉 쌋 줍 또이'},
-  {id:'e5',c:'help',ko:'약국 어디예요?',vi:'Nhà thuốc ở đâu?',pr:'냐 투옥 어 더우?'},
-  {id:'e6',c:'help',ko:'배가 아파요',vi:'Tôi bị đau bụng',pr:'또이 비 다우 붕'},
-  {id:'e7',c:'help',ko:'설사를 해요',vi:'Tôi bị tiêu chảy',pr:'또이 비 띠에우 짜이'},
-  {id:'e8',c:'help',ko:'열이 나요',vi:'Tôi bị sốt',pr:'또이 비 쏫'},
-  {id:'e9',c:'help',ko:'땅콩 알레르기가 있어요',vi:'Tôi bị dị ứng lạc',pr:'또이 비 지 응 락',tip:'남부에선 땅콩을 đậu phộng (더우 퐁)이라고 해요'},
-  {id:'e10',c:'help',ko:'여권을 잃어버렸어요',vi:'Tôi bị mất hộ chiếu',pr:'또이 비 멋 호 찌에우'},
-  {id:'e11',c:'help',ko:'지갑을 잃어버렸어요',vi:'Tôi bị mất ví',pr:'또이 비 멋 비'},
-  {id:'e12',c:'help',ko:'휴대폰을 잃어버렸어요',vi:'Tôi bị mất điện thoại',pr:'또이 비 멋 디엔 톼이'},
-
-  {id:'n0',c:'num',kind:'money'},
-  {id:'n1',c:'num',kind:'n',ko:'1',vi:'một',pr:'못'},
-  {id:'n2',c:'num',kind:'n',ko:'2',vi:'hai',pr:'하이'},
-  {id:'n3',c:'num',kind:'n',ko:'3',vi:'ba',pr:'바'},
-  {id:'n4',c:'num',kind:'n',ko:'4',vi:'bốn',pr:'본'},
-  {id:'n5',c:'num',kind:'n',ko:'5',vi:'năm',pr:'남'},
-  {id:'n6',c:'num',kind:'n',ko:'6',vi:'sáu',pr:'싸우'},
-  {id:'n7',c:'num',kind:'n',ko:'7',vi:'bảy',pr:'바이'},
-  {id:'n8',c:'num',kind:'n',ko:'8',vi:'tám',pr:'땀'},
-  {id:'n9',c:'num',kind:'n',ko:'9',vi:'chín',pr:'찐'},
-  {id:'n10',c:'num',kind:'n',ko:'10',vi:'mười',pr:'므어이'},
-  {id:'n11',c:'num',kind:'n',ko:'100',vi:'một trăm',pr:'못 짬'},
-  {id:'n12',c:'num',kind:'n',ko:'1,000',vi:'một nghìn',pr:'못 응인',tip:'남부: một ngàn (못 응안)'},
-  {id:'n13',c:'num',kind:'n',ko:'10,000',vi:'mười nghìn',pr:'므어이 응인'},
-  {id:'n14',c:'num',kind:'n',ko:'100,000',vi:'một trăm nghìn',pr:'못 짬 응인'},
-  {id:'n15',c:'num',kind:'n',ko:'1,000,000',vi:'một triệu',pr:'못 찌에우'},
-]
-const SLOT_LABEL = {hotel:'장소 이름 (영어·베트남어 그대로)', place:'장소 이름 (예: Hồ Hoàn Kiếm, Văn Miếu)', name:'예약한 이름 (영문)'}
+const SECS = {
+  vi:   {name:'베트남어', sub:'베트남어 회화 · 북부', ph:'찾기: 고수, 얼마, 화장실…'},
+  word: {name:'단어장', sub:'베트남어 단어장', ph:'찾기: 맛있다, 내일, phở…'},
+  en:   {name:'영어', sub:'영어 회화', ph:'찾기: 계산서, 체크인, refund…'},
+  star: {name:'별표', sub:'별표 모음', ph:'모두 찾기: 베트남어·단어·영어'},
+}
+const NOTE_VI = '베트남어는 북부(하노이) 말 기준입니다. 남부(호찌민)에서 다르게 쓰는 말은 팁에 적었습니다. 한글 발음은 비슷하게 옮긴 것이라 스피커 소리를 같이 들어 보세요.'
+const NOTE = {vi: NOTE_VI, word: NOTE_VI, en: '영어는 미국식 기준입니다. 영국에서 다르게 쓰는 말은 팁에 적었습니다.', star: '별을 누른 말이 여기 모입니다. 이 폰에만 저장됩니다.'}
+const SLOT_LABEL = {hotel:'장소 이름 (영어·베트남어 그대로)', place:'장소 이름 (예: Hồ Hoàn Kiếm, Văn Miếu)', name:'이름 (영문)', food:'음식 이름 (영어, 예: peanuts)', topic:'주제 (영어, 예: our new app)', gate:'탑승구 번호 (예: 23)'}
 const DEFAULT_FAV = ['b1','b2','s1','f5','f13','w2']
 const KEY = 'hanmadi.v1'
-const byId = Object.fromEntries(P.map(p => [p.id, p]))
-const catName = Object.fromEntries(CATS)
+
+// 세 묶음을 항목 하나로 모은다
+const ALL = []
+for (const p of VI) ALL.push({...p, sec:'vi', lang:'vi'})
+for (const [c, , , rows] of WORDS) for (const [vi, pr, ko, tip] of rows) ALL.push({id:'w.' + c + '.' + vi, sec:'word', lang:'vi', c, vi, pr, ko, tip})
+for (const [c, , , rows] of EN) for (const [ko, en, tip, slot] of rows) ALL.push({id:'e.' + en, sec:'en', lang:'en', c, ko, en, tip, slot})
+const byId = Object.fromEntries(ALL.map(it => [it.id, it]))
+const CATS = {vi: VI_CATS.map(([k, n, e]) => ({k, n, e})), word: WORDS.map(([k, n, e]) => ({k, n, e})), en: EN.map(([k, n, e]) => ({k, n, e}))}
+const catOf = (sec, k) => CATS[sec].find(x => x.k === k) || {k, n:'', e:''}
+const COUNT = {vi:{}, word:{}, en:{}}
+for (const it of ALL) if (it.ko) COUNT[it.sec][it.c] = (COUNT[it.sec][it.c] || 0) + 1
+const main = it => it.lang === 'en' ? it.en : it.vi
 
 const S = load()
 function load() {
   let s = {}
   try { s = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
-  return {fav: Array.isArray(s.fav) ? s.fav.filter(id => byId[id]) : DEFAULT_FAV.slice(), hotel: s.hotel || {name:'', addr:''}, slow: !!s.slow, tab: catName[s.tab] ? s.tab : 'fav'}
+  const okCat = (sec, k) => CATS[sec].some(x => x.k === k)
+  const c = s.cat || {}
+  return {
+    fav: Array.isArray(s.fav) ? s.fav.filter(id => byId[id]) : DEFAULT_FAV.slice(),
+    hotel: s.hotel || {name:'', addr:''},
+    slow: !!s.slow,
+    sec: SECS[s.sec] ? s.sec : s.tab === 'fav' ? 'star' : 'vi',
+    cat: {
+      vi: okCat('vi', c.vi) ? c.vi : okCat('vi', s.tab) ? s.tab : 'basic',
+      word: okCat('word', c.word) ? c.word : CATS.word[0].k,
+      en: okCat('en', c.en) ? c.en : CATS.en[0].k,
+    },
+  }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} }
 
@@ -275,35 +284,43 @@ const ICON = {
   star: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
 }
 function iconBtn(act, label, svg, pressed) {
-  const b = el('button', 'act'); b.dataset.act = act; b.setAttribute('aria-label', label); b.innerHTML = svg
+  const b = el('button', 'act' + (act === 'fav' ? ' fav' : '')); b.dataset.act = act; b.setAttribute('aria-label', label); b.innerHTML = svg
   if (pressed != null) b.setAttribute('aria-pressed', String(pressed))
   return b
 }
-const slotDefault = p => p.slot === 'hotel' ? S.hotel.name : ''
-const fill = (t, v) => t.replace('{}', v && v.trim() ? v.trim() : '○○')
+const favBtn = id => iconBtn('fav', '별표', ICON.star, S.fav.includes(id))
+const slotDefault = it => it.slot === 'hotel' ? S.hotel.name : ''
+const fill = (t, v) => (t || '').replace('{}', v && v.trim() ? v.trim() : '○○')
 const fold = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, '')
 
-/* ---------- 목록 ---------- */
-function renderTabs() {
-  const nav = $('tabs'); nav.textContent = ''
-  for (const [id, name] of CATS) {
-    const b = el('button', 'tab', name); b.dataset.tab = id; b.setAttribute('role', 'tab')
-    b.setAttribute('aria-selected', String(!$('q').value && S.tab === id)); nav.append(b)
-  }
-  const on = nav.querySelector('[aria-selected=true]')
-  if (on) on.scrollIntoView({block: 'nearest', inline: 'nearest'})
-}
-function phraseCard(p, val) {
-  const c = el('article', 'card'); c.dataset.id = p.id
+/* ---------- 카드 ---------- */
+function phraseCard(it, val) {
+  const c = el('article', 'card'); c.dataset.id = it.id; c.dataset.sec = it.sec
   const body = el('button', 'body'); body.dataset.act = 'show'
-  body.append(el('div', 'ko', fill(p.ko, val)), el('div', 'pr', fill(p.pr, val)), el('div', 'vi', fill(p.vi, val)))
-  if (p.tip) body.append(el('div', 'tip', p.tip))
-  const acts = el('div', 'acts')
-  acts.append(iconBtn('say', '소리 듣기', ICON.say), iconBtn('fav', '자주 쓰는 말', ICON.star, S.fav.includes(p.id)))
+  body.append(el('div', 'ko', fill(it.ko, val)))
+  if (it.lang === 'en') body.append(el('div', 'en', fill(it.en, val)))
+  else body.append(el('div', 'pr', fill(it.pr, val)), el('div', 'vi', fill(it.vi, val)))
+  if (it.tip) body.append(el('div', 'tip', it.tip))
+  const acts = el('div', 'acts'); acts.append(iconBtn('say', '소리 듣기', ICON.say), favBtn(it.id))
   c.append(body, acts); return c
 }
+function wordRow(it) {
+  const r = el('article', 'wrow'); r.dataset.id = it.id; r.dataset.sec = 'word'
+  const body = el('button', 'body'); body.dataset.act = 'show'
+  const top = el('div', 'wtop'); top.append(el('span', 'wv', it.vi), el('span', 'wp', it.pr))
+  body.append(top, el('div', 'wk', it.ko))
+  if (it.tip) body.append(el('div', 'wt', it.tip))
+  const acts = el('div', 'wacts'); acts.append(iconBtn('say', '소리 듣기', ICON.say), favBtn(it.id))
+  r.append(body, acts); return r
+}
+function numBtn(it) {
+  const b = el('button', 'num'); b.dataset.id = it.id; b.dataset.act = 'say'; b.dataset.sec = 'vi'
+  b.append(el('b', '', it.ko), el('span', '', it.pr), el('i', '', it.vi))
+  if (it.tip) b.append(el('small', '', it.tip))
+  return b
+}
 function placeCard() {
-  const c = el('article', 'card place'); c.dataset.id = 'place'
+  const c = el('article', 'card place'); c.dataset.id = 'place'; c.dataset.sec = 'vi'
   const body = el('button', 'body'); body.dataset.act = S.hotel.addr || S.hotel.name ? 'place' : 'settings'
   if (S.hotel.addr || S.hotel.name) {
     body.append(el('div', 'ko', '내 숙소 주소 보여주기'), el('div', 'pr', S.hotel.name || '이름 없음'), el('div', 'vi', S.hotel.addr || '주소를 넣으면 더 정확해요'))
@@ -314,7 +331,7 @@ function placeCard() {
   c.append(body); return c
 }
 function infoCard() {
-  const c = el('div', 'info'); c.append(el('h3', '', '긴급 전화 (누르면 전화)'))
+  const c = el('div', 'info'); c.dataset.sec = 'vi'; c.append(el('h3', '', '긴급 전화 (누르면 전화)'))
   for (const [name, num] of [['경찰','113'],['소방','114'],['구급차','115'],['영사콜센터 (24시간)','+82-2-3210-0404']]) {
     const a = el('a'); a.href = 'tel:' + num.replace(/[^+\d]/g, ''); a.append(el('span', '', name), el('b', '', num)); c.append(a)
   }
@@ -326,95 +343,147 @@ function moneyCard() {
   c.append(el('p', '', '원으로 어림: 동에서 0 하나 빼고 반으로 → 150k ≈ 7,500원. 1원 ≈ 18~20동이라고 본 값이라 출발 전 환율을 한 번 보세요.'))
   return c
 }
+
+/* ---------- 목록 ---------- */
+function renderItems(list, items, numGrid) {
+  let box = null, kind = ''
+  for (const it of items) {
+    if (it.kind === 'info') { list.append(infoCard()); kind = ''; continue }
+    if (it.kind === 'money') { list.append(moneyCard()); kind = ''; continue }
+    if (it.kind === 'n' && numGrid) {
+      if (kind !== 'grid') { box = el('div', 'grid'); kind = 'grid'; list.append(box) }
+      box.append(numBtn(it)); continue
+    }
+    if (it.sec === 'word') {
+      if (kind !== 'word') { box = el('div', 'wlist'); kind = 'word'; list.append(box) }
+      box.append(wordRow(it)); continue
+    }
+    kind = ''; list.append(phraseCard(it, slotDefault(it)))
+  }
+}
+function secHead(list, sec, n) { const h = el('div', 'sechead', SECS[sec].sub); h.append(el('i', '', n + '개')); list.append(h) }
+function renderGrouped(list, items, sec) {
+  for (const cat of CATS[sec]) {
+    const its = items.filter(it => it.c === cat.k); if (!its.length) continue
+    list.append(el('div', 'label', cat.e + ' ' + cat.n))
+    renderItems(list, its, false)
+  }
+}
 function renderList() {
   const list = $('list'); list.textContent = ''
   const q = fold($('q').value)
   if (q) {
-    const hits = P.filter(p => p.ko && [p.ko, p.vi, p.pr, p.tip].some(t => fold(t).includes(q)))
+    const hits = ALL.filter(it => it.ko && [it.ko, it.vi, it.en, it.pr, it.tip].some(t => t && fold(t).includes(q)))
     if (!hits.length) { list.append(el('div', 'empty', '찾는 말이 없어요.\n다른 낱말로 찾아보세요.')); return }
-    let last = ''
-    for (const p of hits) {
-      if (p.c !== last) { list.append(el('div', 'label', catName[p.c])); last = p.c }
-      list.append(phraseCard(p, slotDefault(p)))
+    const order = S.sec === 'star' ? ['vi', 'word', 'en'] : [S.sec, ...['vi', 'word', 'en'].filter(s => s !== S.sec)]
+    for (const sec of order) {
+      const hs = hits.filter(it => it.sec === sec); if (!hs.length) continue
+      secHead(list, sec, hs.length); renderGrouped(list, hs, sec)
     }
     return
   }
-  const tab = S.tab
-  if (tab === 'fav') {
-    const favs = P.filter(p => S.fav.includes(p.id))
+  if (S.sec === 'star') {
     list.append(el('div', 'hint', '누르면 크게 · 스피커는 소리 · 별은 여기 모으기'))
     if (S.hotel.name || S.hotel.addr) list.append(placeCard())
-    if (!favs.length) list.append(el('div', 'empty', '☆ 를 누르면 자주 쓰는 말이 여기 모여요.'))
-    favs.forEach(p => list.append(phraseCard(p, slotDefault(p))))
+    const favs = ALL.filter(it => S.fav.includes(it.id))
+    if (!favs.length) { list.append(el('div', 'empty', '☆ 를 누르면 자주 쓰는 말이 여기 모여요.')); return }
+    for (const sec of ['vi', 'word', 'en']) {
+      const fs = favs.filter(it => it.sec === sec); if (!fs.length) continue
+      secHead(list, sec, fs.length); renderItems(list, fs, false)
+    }
     return
   }
-  if (tab === 'move' || tab === 'stay') list.append(placeCard())
-  const items = P.filter(p => p.c === tab)
-  let grid = null
-  for (const p of items) {
-    if (p.kind === 'info') { list.append(infoCard()); continue }
-    if (p.kind === 'money') { list.append(moneyCard()); continue }
-    if (p.kind === 'n') {
-      if (!grid) { grid = el('div', 'grid'); list.append(grid) }
-      const b = el('button', 'num'); b.dataset.id = p.id; b.dataset.act = 'say'
-      b.append(el('b', '', p.ko), el('span', '', p.pr), el('i', '', p.vi))
-      if (p.tip) b.append(el('i', '', p.tip))
-      grid.append(b); continue
-    }
-    list.append(phraseCard(p, slotDefault(p)))
+  const c = S.cat[S.sec]
+  if (S.sec === 'vi' && (c === 'move' || c === 'stay')) list.append(placeCard())
+  renderItems(list, ALL.filter(it => it.sec === S.sec && it.c === c), true)
+}
+function renderChips() {
+  const nav = $('chips'); nav.textContent = ''
+  nav.hidden = S.sec === 'star'
+  if (S.sec === 'star') return
+  for (const {k, n, e} of CATS[S.sec]) {
+    const b = el('button', 'chip'); b.dataset.cat = k; b.setAttribute('role', 'tab')
+    b.append(el('span', 'e', e), el('span', '', n), el('i', '', String(COUNT[S.sec][k] || '')))
+    nav.append(b)
+  }
+  syncChips(true)
+}
+function syncChips(scroll) {
+  const nav = $('chips'), qOn = !!$('q').value
+  for (const b of nav.children) b.setAttribute('aria-selected', String(!qOn && S.cat[S.sec] === b.dataset.cat))
+  const on = nav.querySelector('[aria-selected=true]')
+  if (scroll && on) {
+    const l = on.offsetLeft - 16, r = on.offsetLeft + on.offsetWidth + 16 - nav.clientWidth
+    if (nav.scrollLeft > l) nav.scrollLeft = l; else if (nav.scrollLeft < r) nav.scrollLeft = r
   }
 }
-function render() { renderTabs(); renderList() }
+function render() {
+  document.body.dataset.sec = S.sec
+  $('sub').textContent = SECS[S.sec].sub
+  $('q').placeholder = SECS[S.sec].ph
+  $('note').textContent = NOTE[S.sec]
+  for (const b of $('dock').querySelectorAll('button')) {
+    if (b.dataset.sec === S.sec) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current')
+  }
+  renderChips(); renderList()
+}
 
 /* ---------- 소리 ---------- */
 let voices = []
 function loadVoices() { try { voices = speechSynthesis.getVoices() } catch (e) {} }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices }
-function say(text) {
-  text = text.replace(/○○/g, '').replace(/\s+/g, ' ').trim()
+function say(text, lang) {
+  text = (text || '').replace(/○○/g, '').replace(/…/g, ' ').replace(/·/g, ',').replace(/\s+/g, ' ').trim()
   if (!text) return
   if (!('speechSynthesis' in window)) return toast('이 브라우저는 소리를 내지 못해요.')
   speechSynthesis.cancel()
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = 'vi-VN'; u.rate = S.slow ? 0.6 : 0.85
-  const v = voices.find(x => /^vi/i.test(x.lang))
+  const en = lang === 'en', u = new SpeechSynthesisUtterance(text)
+  u.lang = en ? 'en-US' : 'vi-VN'
+  u.rate = en ? (S.slow ? 0.7 : 0.95) : (S.slow ? 0.6 : 0.85)
+  const v = en ? voices.find(x => /^en[-_]US/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang)) : voices.find(x => /^vi/i.test(x.lang))
   if (v) u.voice = v
-  else if (voices.length) toast('이 폰에 베트남어 음성이 없을 수 있어요. 오른쪽 위 설정에 방법이 있어요.')
+  else if (voices.length) toast('이 폰에 ' + (en ? '영어' : '베트남어') + ' 음성이 없을 수 있어요. 오른쪽 위 설정에 방법이 있어요.')
   speechSynthesis.speak(u)
 }
 
 /* ---------- 크게 보여주기 ---------- */
 let cur = null, curVal = ''
-function openShow(p, val) {
-  cur = p; curVal = val || ''
+function openShow(it, val) {
+  cur = it; curVal = val || ''
   const st = $('stage'); st.textContent = ''
-  $('sCat').textContent = p.id === 'place' ? '내 숙소' : catName[p.c]
-  if (p.id === 'place') {
+  $('show').dataset.sec = it.id === 'place' ? 'vi' : it.sec
+  if (it.id === 'place') {
+    $('sCat').textContent = '🏨 내 숙소'
     st.append(el('div', 'spr', 'Cho tôi đến địa chỉ này:'))
     if (S.hotel.name) st.append(el('div', 'svi', S.hotel.name))
     if (S.hotel.addr) st.append(el('div', 'saddr', S.hotel.addr))
     st.append(el('div', 'sko', '이 주소로 가 주세요 · 쪼 또이 덴 디아 찌 나이'))
   } else {
+    const cat = catOf(it.sec, it.c)
+    $('sCat').textContent = SECS[it.sec].name + ' · ' + cat.n
     const svi = el('div', 'svi'), spr = el('div', 'spr'), sko = el('div', 'sko')
-    const paint = () => { svi.textContent = fill(p.vi, curVal); spr.textContent = fill(p.pr, curVal); sko.textContent = fill(p.ko, curVal) }
-    paint(); st.append(svi, spr, sko)
-    if (p.slot) {
-      const box = el('div', 'slot'), lab = el('label', '', '○○ 자리에 넣을 말 — ' + SLOT_LABEL[p.slot]), inp = el('input')
+    const paint = () => { svi.textContent = fill(main(it), curVal); spr.textContent = fill(it.pr, curVal); sko.textContent = fill(it.ko, curVal) }
+    paint(); st.append(svi)
+    if (it.lang !== 'en') st.append(spr)
+    st.append(sko)
+    if (it.tip) st.append(el('div', 'stip', it.tip))
+    if (it.slot) {
+      const box = el('div', 'slot'), lab = el('label', '', '○○ 자리에 넣을 말 — ' + SLOT_LABEL[it.slot]), inp = el('input')
       inp.id = 'slotIn'; lab.htmlFor = 'slotIn'; inp.value = curVal; inp.autocomplete = 'off'
       inp.addEventListener('input', () => { curVal = inp.value; paint() })
       box.append(lab, inp); st.append(box)
     }
   }
   $('sSay').innerHTML = ICON.say + '<span>소리 듣기</span>'
-  const favBtn = $('sFav'); favBtn.innerHTML = ICON.star
-  favBtn.hidden = p.id === 'place'; favBtn.setAttribute('aria-pressed', String(S.fav.includes(p.id)))
+  const fb = $('sFav'); fb.innerHTML = ICON.star
+  fb.hidden = it.id === 'place'; fb.setAttribute('aria-pressed', String(S.fav.includes(it.id)))
   $('show').hidden = false; document.body.style.overflow = 'hidden'
   history.pushState({layer: 'show'}, '')
 }
 function showText() {
   if (!cur) return ''
   if (cur.id === 'place') return ['Cho tôi đến địa chỉ này', S.hotel.name, S.hotel.addr].filter(Boolean).join('. ')
-  return fill(cur.vi, curVal)
+  return fill(main(cur), curVal)
 }
 function hideLayers() { $('show').hidden = true; $('sheet').hidden = true; document.body.style.overflow = ''; cur = null }
 function closeLayer() { if (history.state && history.state.layer) history.back(); else hideLayers() }
@@ -424,12 +493,12 @@ window.addEventListener('popstate', hideLayers)
 function openSettings() {
   $('hName').value = S.hotel.name; $('hAddr').value = S.hotel.addr
   for (const b of $('speed').children) b.setAttribute('aria-pressed', String((b.dataset.v === '1') === S.slow))
+  const n = sec => ALL.filter(it => it.sec === sec && it.ko).length
+  $('stat').textContent = '베트남어 회화 ' + n('vi') + ' · 단어 ' + n('word') + ' · 영어 회화 ' + n('en')
   $('sheet').hidden = false; document.body.style.overflow = 'hidden'
   history.pushState({layer: 'sheet'}, '')
 }
-function saveSettings() {
-  S.hotel = {name: $('hName').value.trim(), addr: $('hAddr').value.trim()}; save(); render()
-}
+function saveSettings() { S.hotel = {name: $('hName').value.trim(), addr: $('hAddr').value.trim()}; save(); renderList() }
 
 function toggleFav(id) {
   S.fav = S.fav.includes(id) ? S.fav.filter(x => x !== id) : [...S.fav, id]; save()
@@ -439,27 +508,31 @@ let tt = 0
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200) }
 
 /* ---------- 이벤트 ---------- */
-$('tabs').addEventListener('click', e => {
-  const b = e.target.closest('[data-tab]'); if (!b) return
-  $('q').value = ''; S.tab = b.dataset.tab; save(); render(); scrollTo(0, 0)
+$('dock').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]'); if (!b) return
+  $('q').value = ''; S.sec = b.dataset.sec; save(); render(); scrollTo(0, 0)
 })
-$('q').addEventListener('input', render)
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return
+  $('q').value = ''; S.cat[S.sec] = b.dataset.cat; save(); syncChips(true); renderList(); scrollTo(0, 0)
+})
+$('q').addEventListener('input', () => { syncChips(false); renderList() })
 $('list').addEventListener('click', e => {
   const btn = e.target.closest('[data-act]'); if (!btn) return
   const act = btn.dataset.act
   if (act === 'settings') return openSettings()
   if (act === 'place') return openShow({id: 'place'})
-  const id = (btn.closest('[data-id]') || btn).dataset.id, p = byId[id]; if (!p) return
-  if (act === 'say') return say(fill(p.vi, slotDefault(p)))
-  if (act === 'show') return openShow(p, slotDefault(p))
+  const id = (btn.closest('[data-id]') || btn).dataset.id, it = byId[id]; if (!it) return
+  if (act === 'say') return say(fill(main(it), slotDefault(it)), it.lang)
+  if (act === 'show') return openShow(it, slotDefault(it))
   if (act === 'fav') {
     const on = toggleFav(id); btn.setAttribute('aria-pressed', String(on))
-    toast(on ? '자주 탭에 넣었어요' : '자주 탭에서 뺐어요')
-    if (S.tab === 'fav' && !$('q').value) renderList()
+    toast(on ? '별표에 넣었어요' : '별표에서 뺐어요')
+    if (S.sec === 'star' && !$('q').value) renderList()
   }
 })
 $('sClose').addEventListener('click', closeLayer)
-$('sSay').addEventListener('click', () => say(showText()))
+$('sSay').addEventListener('click', () => say(showText(), cur && cur.lang))
 $('sFav').addEventListener('click', () => { if (!cur || cur.id === 'place') return; $('sFav').setAttribute('aria-pressed', String(toggleFav(cur.id))); renderList() })
 $('setBtn').addEventListener('click', openSettings)
 $('setDone').addEventListener('click', () => { saveSettings(); closeLayer() })
@@ -472,7 +545,12 @@ $('speed').addEventListener('click', e => {
 })
 
 render()
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {})
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const had = !!navigator.serviceWorker.controller
+  navigator.serviceWorker.register('sw.js').catch(() => {})
+  // 새 판이 깔리면 한 번 새로고침해 바로 보이게 한다
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__reloaded) { window.__reloaded = true; location.reload() } })
+}
 </script>
 </body>
 </html>
