@@ -1,6 +1,6 @@
 // 한마디 오프라인 보관(한 번 열면 인터넷 없이도 열린다). 파일을 바꾸면 V 를 올린다.
-const V = 'hanmadi-v4'
-const FILES = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png']
+const V = 'hanmadi-v5'
+const FILES = ['./', './index.html', './data.js', './en-words.js', './en-learn.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png']
 // 글꼴은 처음 받은 뒤 보관해 두고 인터넷 없이도 쓴다
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net']
 self.addEventListener('install', e => {
