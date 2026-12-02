@@ -18,6 +18,7 @@ jeremy 개인용 휴대폰 회화 웹앱(베트남어·영어). GitHub Pages 정
 | `sw.js` | 오프라인 캐시. **무엇이든 바꾸면 `V` 숫자를 올린다**(`hanmadi-v5` → `v6` …). 안 올리면 휴대폰에 옛 판이 남는다. 새 파일을 만들면 `FILES` 에도 넣는다 |
 | `_dev/check_data.js` | 내용 점검. `node _dev/check_data.js` → `오류 0건` 이어야 커밋. 지난 커밋에 있던 별표 id 가 사라졌는지도 본다 |
 | `_dev/ui_test.js` | 화면 동작 점검(누르기·뒤로가기·찾기·별표·오프라인). `node _dev/ui_test.js index.html` → `실패 0`. puppeteer-core 와 크롬이 있는 PC 에서만 돈다 |
+| `_dev/wrap_scan.js` | 줄바꿈·잘림 전수 측정. `node _dev/wrap_scan.js index.html` → 넘친 칸(폭 390의 2칸은 색칠 여백이라 그대로 둠)·조사로 시작하는 줄·잘린 이름표가 0 |
 | `_dev/vi_pr.js` | 베트남어 → 한글 발음(북부) 변환기. 새 베트남어 줄의 `pr` 은 이걸로 만들고 눈으로 확인한다 |
 | `_dev/wik.js` | 위키낱말사전에서 영어 어원·발음기호 보기. `node _dev/wik.js 단어1 단어2 …`(한 번에 50개까지 묶어 준다) |
 
@@ -73,7 +74,7 @@ jeremy 개인용 휴대폰 회화 웹앱(베트남어·영어). GitHub Pages 정
 - 발음 칸에 알파벳을 섞지 않는다. 문장부호는 영어와 같은 자리
 
 ## 배포 순서
-1. `node _dev/check_data.js` → 오류 0건 (화면을 고쳤으면 `_dev/ui_test.js` 도)
+1. `node _dev/check_data.js` → 오류 0건 (화면이나 글을 고쳤으면 `_dev/ui_test.js`·`_dev/wrap_scan.js` 도. 화면은 폭 360·390·412 세 가지로 본다)
 2. `sw.js` 의 `V` 올리기, `README.md` 의 개수 고치기
 3. 커밋 — 이 저장소는 git 사용자 설정이 없을 수 있다. 전역 설정을 바꾸지 말고 명령마다:
    `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -m "…"` (메시지 끝 줄 `Co-Authored-By: Claude <noreply@anthropic.com>`)
